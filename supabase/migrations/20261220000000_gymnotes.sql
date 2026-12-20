@@ -32,6 +32,8 @@ create table public.gym_workouts (
   user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
   routine_id uuid,
   name text not null default '',
+  -- Ejercicios del entrenamiento, en orden (copiados de la rutina y los añadidos).
+  exercise_ids jsonb not null default '[]'::jsonb check (jsonb_typeof(exercise_ids) = 'array'),
   started_at timestamptz not null default now(),
   finished_at timestamptz,
   notes text not null default '',
