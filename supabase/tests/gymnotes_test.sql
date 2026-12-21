@@ -2,7 +2,7 @@
 -- Se ejecuta con: npx supabase test db
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(10);
+select plan(11);
 
 insert into auth.users (id, email, aud, role)
 values
@@ -41,6 +41,10 @@ select throws_ok(
 select throws_ok(
   $$ insert into public.gym_exercises (id, name, kind) values ('d0000000-0000-0000-0000-000000000001', 'x', 'otro') $$,
   '23514', null, 'El tipo de ejercicio se valida');
+
+select throws_ok(
+  $$ insert into public.gym_exercises (id, name, category) values ('d0000000-0000-0000-0000-000000000002', 'x', 'cardio') $$,
+  '23514', null, 'La categoría del ejercicio se valida');
 
 reset role;
 select is((select reps from public.gym_sets), 8, 'La serie de Ana sigue intacta');
